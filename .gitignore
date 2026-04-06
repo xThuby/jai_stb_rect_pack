@@ -1,0 +1,5 @@
+.build/
+*.pdb
+config.ini
+.DS_Store
+jails.json

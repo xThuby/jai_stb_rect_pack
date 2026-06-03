@@ -1,7 +1,7 @@
 //
 // This file was auto-generated using the following command:
 //
-// jai generate.jai - -compile -arm64
+// jai generate.jai - -compile
 //
 
 
@@ -9,9 +9,6 @@
 STB_RECT_PACK_VERSION :: 1;
 
 STBRP__MAXVAL :: 0x7fffffff;
-
-// Mostly for internal use, but this is the maximum supported coordinate value.
-stbrp_pack_rects :: (_context: *stbrp_context, rects: *stbrp_rect, num_rects: s32) -> s32 #foreign stb_rect_pack;
 
 // Assign packed locations to rectangles. The rectangles are of type
 // 'stbrp_rect' defined below, stored in the array 'rects', and there
@@ -52,38 +49,10 @@ stbrp_rect :: struct {
     was_packed: s32; // non-zero if valid packing
 }
 
-stbrp_init_target :: (_context: *stbrp_context, width: s32, height: s32, nodes: *stbrp_node, num_nodes: s32) -> void #foreign stb_rect_pack;
-
-// Initialize a rectangle packer to:
-//    pack a rectangle that is 'width' by 'height' in dimensions
-//    using temporary storage provided by the array 'nodes', which is 'num_nodes' long
-//
-// You must call this function every time you start packing into a new target.
-//
-// There is no "shutdown" function. The 'nodes' memory must stay valid for
-// the following stbrp_pack_rects() call (or calls), but can be freed after
-// the call (or calls) finish.
-//
-// Note: to guarantee best results, either:
-//       1. make sure 'num_nodes' >= 'width'
-//   or  2. call stbrp_allow_out_of_mem() defined below with 'allow_out_of_mem = 1'
-//
-// If you don't do either of the above things, widths will be quantized to multiples
-// of small integers to guarantee the algorithm doesn't run out of temporary storage.
-//
-// If you do #2, then the non-quantized algorithm will be used, but the algorithm
-// may run out of temporary storage and be unable to pack some rectangles.
-stbrp_setup_allow_out_of_mem :: (_context: *stbrp_context, allow_out_of_mem: s32) -> void #foreign stb_rect_pack;
-
-// Optionally call this function after init but before doing any packing to
-// change the handling of the out-of-temp-memory scenario, described above.
-// If you call init again, this will be reset to the default (false).
-stbrp_setup_heuristic :: (_context: *stbrp_context, heuristic: s32) -> void #foreign stb_rect_pack;
-
 // Optionally select which packing heuristic the library should use. Different
 // heuristics will produce better/worse results for different data sets.
 // If you call init again, this will be reset to the default.
-STBRP_HEURISTIC_Skyline :: enum u32 {
+STBRP_HEURISTIC_Skyline :: enum s32 {
     default       :: 0;
     BL_sortHeight :: 0;
     BF_sortHeight :: 1;

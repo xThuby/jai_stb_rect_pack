@@ -7,7 +7,4 @@
     #if OS == .ANDROID {
         #library,system,link_always "libcpp";
     }
-} else {
-    #assert false;
 }
-
